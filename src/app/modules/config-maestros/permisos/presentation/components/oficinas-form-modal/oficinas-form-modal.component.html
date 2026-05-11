@@ -1,0 +1,150 @@
+@if(action !== 'Borrar') {
+  <mat-dialog-content class="p-y-0" style="max-height: 95vh;">
+    <h2 class="f-w-500 p-x-0" mat-dialog-title><strong>{{action}}</strong>
+      <mat-icon mat-icon-button class="icon-close-custom" (click)="closeDialog()" matSuffix>
+        <i-tabler name="X" class="icon-25"></i-tabler>
+      </mat-icon>
+    </h2>
+  
+    <form #userForm="ngForm">
+      <div class="row m-b-10">
+
+        <div class="col-lg-12">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <mat-label [class.text-error]="!local_data_oficinas.idOficinaPadre">Oficina Dependencia *</mat-label>
+            @if(action === 'Registrar Oficina') {
+              <h3 class="m-x-0 m-y-4" style="color: rgb(0, 162, 226);">Id: {{newIdOficina}} </h3>
+            }
+            @if(action === 'Actualizar Oficina') {
+              <h3 class="m-x-0 m-y-4" style="color: rgb(0, 162, 226);">Id: {{local_data_oficinas.idOficina}} </h3>
+            }
+          </div>
+          <mat-form-field appearance="outline" class="w-100">
+
+            <mat-select [(ngModel)]="local_data_oficinas.idOficinaPadre" name="oficinaDepend">
+              <mat-option *ngFor="let option of OficinasDependenciaOptions" [value]="option.idOficina">
+                {{ option.descripcion }}
+              </mat-option>
+            </mat-select>
+
+          </mat-form-field>
+
+        </div>
+        
+        <div class="col-lg-12">
+          <mat-label [class.text-error]="!local_data_oficinas.descripcion">Nombre Oficina *</mat-label>
+          <mat-form-field appearance="outline" class="w-100">
+            <input
+              type="text"
+              matInput
+              required
+              id="position"
+              name="position"
+              [(ngModel)]="local_data_oficinas.descripcion"
+              placeholder=""
+            />
+          </mat-form-field>
+        </div>
+
+        <div class="col-lg-12">
+          <!-- <mat-label [class.text-error]="!local_data.Sede && sedes().length === 0">Sede *</mat-label> -->
+          <mat-label>Sede *</mat-label>
+
+          <mat-form-field appearance="outline" class="w-100">
+  
+            <mat-chip-grid #chipGrid aria-label="Sede selection" class="p-t-6">
+              @for (sede of sedes(); track $index) {
+                <mat-chip-row (removed)="remove(sede)">
+                  {{sede}}
+                  <button matChipRemove [attr.aria-label]="'remove ' + sede">
+                    <mat-icon>cancel</mat-icon>
+                  </button>
+                </mat-chip-row>
+              }
+            </mat-chip-grid>
+            
+            <input
+              class="p-t-4 p-b-10"
+              name="currentSede"
+              placeholder="Agrege Sede..."
+              #sedeInput
+              [(ngModel)]="currentSede"
+              [matChipInputFor]="chipGrid"
+              [matAutocomplete]="auto"
+              [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+            />
+            <mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+              @for (sede of filteredSedes(); track sede) {
+                <mat-option [value]="sede">{{sede}}</mat-option>
+              }
+            </mat-autocomplete>
+          </mat-form-field>
+  
+        </div>
+      </div>
+      
+    </form>
+  
+  <div class="p-x-24 p-y-6 footer-modal-custom">
+    <div class="footer-text">
+      <span class="text-error" style="margin-right: 10px;">* Datos obligatorios a registrar</span> <br>   
+    </div>
+
+    <div class="footer-buttons">
+      <button
+        mat-stroked-button
+        color="warn"
+        (click)="closeDialog()"
+      >
+        Cancelar
+      </button>
+
+      @if(action === 'Registrar Oficina') {
+      <button
+        mat-flat-button
+        (click)="registrarOficina()"
+        mat-flat-button
+        color="primary"
+        class="m-l-8"
+        [disabled]="!userForm.valid"
+
+      >
+        Guardar
+      </button>
+      }
+
+      @if(action === 'Actualizar Oficina') {
+        <button
+          mat-flat-button
+          (click)="actualizarOficina()"
+          mat-flat-button
+          color="primary"
+          class="m-l-8"
+          [disabled]="!userForm.valid"
+        >
+          Actualizar
+        </button>
+        }
+    </div>
+  </div>
+  </mat-dialog-content>
+
+  } @else {
+  <mat-dialog-content class="p-y-0" style="width: 100%;">
+    <h2 class="f-w-500 p-x-0" mat-dialog-title><strong>{{action}}</strong>
+      <mat-icon mat-icon-button class="icon-close-custom" (click)="closeDialog()" matSuffix>
+        <i-tabler name="X" class="icon-25"></i-tabler>
+      </mat-icon> 
+    </h2>
+
+    <div class="p-x-24">
+      <p>Seguro deseas borrar la Oficina <span class="f-w-600">{{local_data_oficinas.descripcion}}</span> ?</p>
+    </div>
+    <div style="text-align: right;" class="p-x-24 p-b-24">
+      <button mat-button (click)="doAction()" mat-flat-button color="warn">
+        {{action}}
+      </button>
+      <button mat-button (click)="closeDialog()" class="m-l-8">Cancelar</button>
+    </div>
+  </mat-dialog-content>
+  }

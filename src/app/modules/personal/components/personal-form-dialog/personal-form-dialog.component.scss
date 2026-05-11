@@ -1,0 +1,259 @@
+/* =========================================================
+   CONTENEDOR PRINCIPAL DEL MODAL
+========================================================= */
+.dialog-container {
+  padding: 16px 18px 16px 22px; /* 🔥 más compacto */
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+.dialog-header {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+  padding: 8px 0; /* 🔥 reducido */
+}
+
+/* =========================================================
+   BOTÓN CERRAR
+========================================================= */
+.close-modal-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+
+  width: 32px !important;
+  height: 32px !important;
+  min-width: 32px !important;
+
+  padding: 0 !important;
+
+  border: none;
+  border-radius: 50%;
+
+  background: var(--danger);
+  color: white;
+
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  line-height: 1 !important;
+
+  cursor: pointer;
+}
+.close-modal-btn mat-icon {
+  margin: 0 !important;
+
+  display: block !important;
+
+  font-size: 18px !important;
+  width: 18px !important;
+  height: 18px !important;
+  line-height: 18px !important;
+}
+/* =========================================================
+   CONTENT
+========================================================= */
+mat-dialog-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: 80vh; /* 🔥 mejor uso del espacio */
+}
+
+/* =========================================================
+   GRID PRINCIPAL
+========================================================= */
+.dialog-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 80px;
+  align-items: stretch;
+}
+
+/* =========================================================
+   FORMULARIO
+========================================================= */
+.form-section {
+  width: 100%;
+  /*width: calc(190px * 3 + 14px * 2); /* 🔥 EXACTO al grid */
+}
+
+/* =========================================================
+   GRID PERSONALES
+========================================================= */
+.grid-personales {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 14px;
+}
+
+/* =========================================================
+   GRID LABORALES
+========================================================= */
+.grid-laborales {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px 14px;
+  align-items: start; /* 🔥 CLAVE */
+}
+
+
+
+/* =========================================================
+   FORM GROUP
+========================================================= */
+/* 🔥 FORZAR QUE DIRECCIÓN OCUPE 2 COLUMNAS */
+.grid-personales .form-group.col-2 {
+  grid-column: span 2;
+
+  /* 🔥 romper cualquier estilo externo */
+  flex: unset !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+
+/* 🔥 DIRECCIÓN ocupa TODO el ancho real */
+.grid-personales .form-group.col-2 mat-form-field {
+  width: 100% !important;
+  display: block;
+}
+
+/* 🔥 eliminar restricciones internas */
+.grid-personales .form-group.col-2 {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+
+/* =========================================================
+   FOTO
+========================================================= */
+.photo-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 6px;
+  padding-right: 6px;
+  width: 160px;
+}
+
+.photo-box {
+  width: 100%;
+  height: 200px;
+  border: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #fafafa;
+}
+
+.photo-hint {
+  font-size: 10px;
+  color: #757575;
+  text-align: center;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.dialog-footer {
+  border-top: 1px solid #e0e0e0;
+  margin: 16px -18px -16px -18px;
+  padding: 10px 18px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  background: white;
+}
+
+/* 🔥 TÍTULO PRINCIPAL */
+.dialog-title {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+/* 🔥 SUBTÍTULOS */
+.form-section h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* INPUT ocupa todo el espacio */
+.input-doc {
+  width: 100%;
+}
+
+/* =========================================================
+   ACCIONES DOCUMENTO
+========================================================= */
+
+.acciones-doc .acciones-container {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* FILA BOTÓN */
+.acciones-top {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+
+/* BOTÓN */
+.acciones-left {
+  display: flex;
+  align-items: center;
+}
+
+.acciones-left .btn-buscar {
+  min-width: 110px;
+  height: 36px;
+
+  padding: 0 14px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+/* MENSAJES */
+.acciones-mensajes {
+  min-height: 18px;
+
+  display: flex;
+  align-items: center;
+
+  font-size: 11px;
+  line-height: 1.2;
+}
+
+
+/* TOUCH AREA GIGANTE */
+.check-manual .mat-mdc-checkbox-touch-target {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* ERROR */
+.mensaje-reniec {
+  color: var(--danger);
+  font-weight: 500;
+}
+
+/* OK */
+.mensaje-ok {
+  color: var(--success);
+  font-weight: 500;
+}
+

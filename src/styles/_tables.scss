@@ -1,0 +1,126 @@
+/* =========================================================
+   TABLAS
+========================================================= */
+
+.custom-table {
+  width: 100%;
+  min-width: 1250px;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: white;
+  table-layout: auto;
+}
+
+.custom-table th,
+.custom-table td {
+  padding: 7px 6px;
+
+  border-right: 1px solid rgba(0, 0, 0, 0.05);
+}
+.custom-table th {
+  background: var(--bg-table-header);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s ease;
+}
+.custom-table th:hover {
+  background: rgba(var(--primary-rgb), 0.04);
+}
+
+.custom-table td {
+  font-size: 13px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+  vertical-align: middle;
+}
+
+.custom-table tbody tr {
+  transition: background 0.2s ease;
+}
+
+.custom-table tbody tr:hover {
+  background: rgba(var(--primary-rgb), 0.04);
+}
+
+.custom-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* =========================================================
+   Elimina el borde derecho de la tabla (acciones)
+
+.custom-table th:last-child,
+.custom-table td:last-child {
+  border-right: none;
+}
+========================================================= */
+.table-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  margin-top: 20px;
+  border-radius: 10px;
+}
+/* =========================================================
+   PAGINACIÓN
+========================================================= */
+
+.pages {
+  display: flex;
+  gap: 4px;
+}
+
+.page-btn,
+.page-number {
+  height: 36px;
+  min-width: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: white;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.page-btn:hover,
+.page-number:hover {
+  background: #f5f5f5;
+}
+
+.page-number.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.empty-state mat-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: #b0bec5;
+  margin-bottom: 10px;
+}
+
+
+
+
+
+
+

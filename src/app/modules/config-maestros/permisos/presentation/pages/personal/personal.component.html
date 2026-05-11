@@ -1,0 +1,212 @@
+<mat-card class="cardWithShadow">
+  <mat-card-content class="p-t-10 p-l-15 p-r-15 p-b-6">
+
+  <div class="row justify-content-between">
+
+    <div class="col-sm-8 ">
+      <mat-card-title class="p-b-10">Personal<br>
+        <mat-label class="f-s-15">Listado general del personal de la entidad</mat-label>
+      </mat-card-title>
+    </div>
+
+    <div class="col-sm-4 p-r-12 d-flex align-items-center justify-content-end"  style="width: fit-content;">
+      <button mat-flat-button (click)="openRegistrarPersonal('Registrar Personal', {})" color="primary">
+        <mat-icon matSuffix>
+          <i-tabler name="plus" class="icon-20"></i-tabler>
+        </mat-icon> Agregar
+      </button>
+    </div>
+
+  </div>
+  </mat-card-content>
+</mat-card>
+
+        <mat-card class="cardWithShadow">
+          <mat-card-content class="p-t-15 p-l-15 p-r-15 p-b-12">
+
+            <div class="row">
+              
+              <div class="col-md-3">
+                <mat-form-field appearance="outline" class="w-100 hide-hint" floatLabel="always">
+                  <mat-label>Buscar</mat-label>
+                  <input
+                    matInput
+                    placeholder="Documento / Nombres"   
+                    [(ngModel)]="inputBusquedaPersonal"
+                  />
+                  <mat-icon matSuffix (click)="vaciarBusquedaPersonal()">
+                    <i-tabler name="x" class="icon-20"></i-tabler>
+                  </mat-icon>
+                </mat-form-field>
+              </div>
+
+              <div class="col-md-2">
+                <mat-form-field appearance="outline" class="w-100 hide-hint">
+                  <mat-label>Área Laboral</mat-label>
+
+                  <mat-select value="1">
+                    <mat-option value="1">Todos</mat-option>
+                    <mat-option value="2">Unidad Personal</mat-option>
+                    <mat-option value="3">Unidad Informática</mat-option>
+                    <mat-option value="4">Gerencia Desarrollo Social</mat-option>
+                    <mat-option value="5">Gerencia Infraestructura</mat-option>
+                    <mat-option value="6">Administración</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="col-md-2">
+                <mat-form-field appearance="outline" class="w-100 hide-hint">
+                  <mat-label>Sede</mat-label>
+
+                  <mat-select value="1">
+                    <mat-option value="1">Todos</mat-option>
+                    <mat-option value="2">Sede Principal</mat-option>
+                    <mat-option value="3">Sede 01</mat-option>
+                    <mat-option value="4">Sede 02</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+            <div class="col-md-5 row align-items-center justify-content-between">
+              <div class="p-l-6">
+                <button mat-flat-button disabled>
+                  <mat-icon matSuffix>
+                    <i-tabler name="search" class="icon-20"></i-tabler>
+                  </mat-icon> Buscar
+                </button>
+              </div>
+              
+              <div class="m-r--6">
+                <button mat-flat-button disabled>
+                  <mat-icon matSuffix>
+                    <i-tabler name="printer" class="icon-20"></i-tabler>
+                  </mat-icon> Imprimir Listado
+                </button>
+              </div>
+            </div>  
+
+
+            </div>
+          </mat-card-content>
+          
+            <mat-card-content class="p-t-10 p-l-15 p-r-15 p-b-12">
+              <div class="table-responsive">
+                <table mat-table [dataSource]="dataSourcePers" class="w-100">
+                    <ng-container matColumnDef="orden">
+                        <th mat-header-cell *matHeaderCellDef class="f-s-14 f-w-600">#</th>
+                        <td mat-cell *matCellDef="let element; let i = index" class="f-s-13">{{ i + 1 }}</td>
+                      </ng-container>
+
+                  <ng-container matColumnDef="id">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-14 f-w-600">ID</th>
+                    <td mat-cell *matCellDef="let element" class="f-s-13">{{ element.idPersona }}</td>
+                  </ng-container>
+          
+                  <ng-container matColumnDef="documento">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-14 f-w-600">Documento</th>
+                    <td mat-cell *matCellDef="let element" class="f-s-13">
+                      {{ element.idTipoDocumento === '1' ? 'DNI' : (element.idTipoDocumento === '2' ? 'CE' : '') }}
+                      : {{ element.nroDocumento }}
+                    </td>
+
+                  </ng-container>
+
+          
+                  <ng-container matColumnDef="nombres">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-14 f-w-600">
+                        Nombres
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="f-s-13 ">{{ element.nombres }} {{ element.apellidoPaterno }} {{ element.apellidoMaterno }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="direccion">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-14 f-w-600">
+                        Direccion
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="f-s-13">{{ element.direccion }}</td>
+                  </ng-container>
+                  
+                  <ng-container matColumnDef="email">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-14 f-w-600">
+                        Email
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="f-s-13">{{ element.email }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="fechaNac">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-14 f-w-600">
+                      Fecha Nac.
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="f-s-13">{{ formatFechaNac(element.fechaNacimiento) }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="celular">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-14 f-w-600">
+                        Celular
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="f-s-13">{{ element.telefono }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="arealaboral">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-14 f-w-600">
+                        Área Laboral
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="f-s-13">{{ element.areaLaboral }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="sede">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-14 f-w-600">
+                        Sede
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="f-s-13">{{ element.idSede }}</td>
+                  </ng-container>
+
+                  <ng-container matColumnDef="fechafincontr">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-14 f-w-600">
+                        Fecha Fin Contrato
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="f-s-13">{{formatFechaFinContr(element.fechaFinContr)}}</td>
+
+                  </ng-container>
+          
+                  <ng-container matColumnDef="acciones">
+                    <th mat-header-cell *matHeaderCellDef class="f-s-14 f-w-600">
+                      Accion
+                    </th>
+                    <td mat-cell *matCellDef="let element" class="action-link">
+                      <a
+                      (click)="openActualizarPersonal('Actualizar Personal', element)"
+                      class="m-r-10 cursor-pointer"
+                        ><i-tabler name="edit" class="icon-18"></i-tabler
+                      ></a>
+
+                      <a
+
+                      class="m-r-10 cursor-pointer"
+                      >
+                        <i-tabler name="printer" class="icon-18"></i-tabler>
+                      </a>
+
+                      <a
+                      (click)="openBorrarPersonal('Borrar', element)"
+                      class="m-r-10 cursor-pointer"
+                      >
+                        <i-tabler name="trash" class="icon-18"></i-tabler>
+                      </a>
+
+                      
+                    </td>
+                  </ng-container>
+          
+                  <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                  <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+                </table>
+                <mat-paginator
+                  #paginatorPers
+                  [pageSizeOptions]="[5, 10, 20]"
+                  showFirstLastButtons
+                ></mat-paginator>
+              </div>
+            </mat-card-content>
+          </mat-card>

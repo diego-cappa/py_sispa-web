@@ -1,0 +1,482 @@
+.personal-container {
+  padding: 20px;
+  background-color: #f4f6f9;
+}
+.content-card {
+  min-width: 0;
+}
+/* ===== CARD (Contenedor Visual) ===== */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+/* ===== TOP SECTION (FILTROS + BOTONES) ===== */
+.top-section {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 18px;
+  align-items: center;
+}
+.top-section > .btn {
+  transform: translateY(1px);
+}
+
+/* ===== GRUPO DE FILTROS ===== */
+.filters {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 220px));
+  gap: 14px;
+  align-items: start;
+}
+.filters .form-group {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.filters-actions {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding-top: 20px;
+}
+/* ===== FORM GROUP ===== */
+.form-group mat-form-field {
+  margin-top: 0 !important;
+}
+
+/* ===== HEADER SECTION ===== */
+.header-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header-left {
+  display: flex;
+  flex-direction: column; /* Vertical stacking */
+}
+
+.header-left h2 {
+  margin: 0 0 8px 0; /* separación inferior */
+  font-weight: 600;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.header-left p {
+  margin: 0;
+  color: #6c757d;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin-top: 20px;
+  border-radius: 10px;
+  min-width: 0;
+}
+
+/* ===== ICON SIZE FIX ===== */
+.action-btn mat-icon {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+}
+/* ===== PAGINATION ===== */
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+}
+/* FILTROS */
+.filters .mat-mdc-form-field {
+  width: 220px;
+}
+
+/* ===== ACTION BUTTONS (PRO) ===== */
+.actions-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+.actions-container button {
+  flex: 0 0 auto; /* 🔥 evita que se deformen */
+}
+
+/* BOTÓN BASE */
+/* ICONO */
+.action-btn {
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  padding: 0 !important;
+  border-radius: 6px;
+  border: none;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.action-btn mat-icon {
+  margin: 0 !important;
+  display: block !important;
+  font-size: 17px !important;
+  width: 17px !important;
+  height: 17px !important;
+  line-height: 17px !important;
+}
+.action-btn .mdc-button__label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: 100%;
+}
+.actions .action-print {
+  color: #6a1b9a;
+}
+
+.actions .action-print:hover {
+  background-color: rgba(106, 27, 154, 0.1);
+}
+
+/* EDITAR */
+.action-btn.edit {
+  background-color: rgba(var(--primary-rgb), 0.1);
+  color: var(--primary);
+}
+.action-btn.edit:hover {
+  background-color: #1976d2;
+  color: white;
+}
+
+/* IMPRIMIR */
+.action-btn.print {
+  background-color: rgba(92, 107, 192, 0.1);
+  color: #5c6bc0;
+}
+.action-btn.print:hover {
+  background-color: #5c6bc0;
+  color: white;
+}
+
+/* ELIMINAR */
+.action-btn.delete {
+  background-color: rgba(198, 40, 40, 0.1);
+  color: var(--danger);
+}
+.action-btn.delete:hover {
+  background-color: #c62828;
+  color: white;
+}
+::ng-deep .action-btn .mat-icon {
+  overflow: visible !important;
+}
+
+.empty-state p {
+  margin: 0;
+  font-size: 14px;
+  color: #6c757d;
+}
+.custom-table tbody tr:has(.empty-state) td {
+  width: auto !important;
+}
+
+.page-btn:hover {
+  background-color: #bdbdbd;
+}
+
+/* Contenedor real del input filtro paginas */
+.rows-select {
+  width: 75px; /* 🔥 equilibrio perfecto */
+}
+
+.cell-content {
+  display: block;
+  width: 100%;
+
+  white-space: normal;        /* 🔥 permite múltiples líneas */
+  overflow: hidden;        
+  text-overflow: unset;       /* 🔥 elimina "..." */
+
+  overflow-wrap: break-word;  
+  word-break: break-word;
+
+  line-height: 1.2;
+}
+.th-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: break-word;
+  padding-right: 18px;
+}
+/* =========================================================
+   SORTABLE HEADERS
+========================================================= */
+
+.sortable-column {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.sortable-column:hover {
+  background-color: rgba(0, 0, 0, 0.03);
+}
+
+.sortable-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+}
+
+.sort-icon {
+  position: absolute;
+  right: 0;
+  font-size: 16px;
+  width: 16px;
+  height: 16px;
+  line-height: 16px;
+  opacity: 0.65;
+  transition: all 0.2s ease;
+}
+
+.sortable-column:hover .sort-icon {
+  opacity: 1;
+}
+----------------
+
+.page-btn:disabled {
+  background-color: #f0f0f0;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+.option-persona {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.option-persona img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.persona-cell {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr); 
+  gap: 6px;
+  align-items: start;
+}
+.persona-cell img {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0; /* 🔥 evita que empuje el texto */
+}
+.persona-texto {
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  overflow: hidden;
+  line-height: 1.2;
+  width: 100%;
+  display: block;
+}
+.option-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.option-text .nombre {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.option-text .dni {
+  font-size: 11px;
+  color: #6c757d;
+}
+
+/* =========================================================
+   COLUMNAS OPTIMIZADAS
+========================================================= */
+
+/* # */
+.custom-table th:nth-child(1),
+.custom-table td:nth-child(1) {
+  width: 42px;
+  min-width: 42px;
+  max-width: 42px;
+
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+/* ID */
+.custom-table th:nth-child(2),
+.custom-table td:nth-child(2) {
+  width: 55px;
+  min-width: 55px;
+  max-width: 55px;
+
+  padding-left: 3px;
+  padding-right: 3px;
+}
+
+/* DOCUMENTO */
+/* DOCUMENTO */
+.custom-table th:nth-child(3),
+.custom-table td:nth-child(3) {
+  width: 115px;
+  min-width: 115px;
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+/* NOMBRES */
+.custom-table th:nth-child(4),
+.custom-table td:nth-child(4) {
+  min-width: 220px;
+  text-align: left;
+}
+
+/* DIRECCIÓN */
+.custom-table th:nth-child(5),
+.custom-table td:nth-child(5) {
+  min-width: 180px;
+}
+
+/* EMAIL */
+.custom-table th:nth-child(6),
+.custom-table td:nth-child(6) {
+  min-width: 190px;
+}
+
+/* ÁREA */
+.custom-table th:nth-child(7),
+.custom-table td:nth-child(7) {
+  width: 95px;
+  min-width: 95px;
+
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+/* FECHA NACIMIENTO */
+.custom-table th:nth-child(8),
+.custom-table td:nth-child(8) {
+  width: 120px;
+  min-width: 120px;
+
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+/* CELULAR */
+.custom-table th:nth-child(9),
+.custom-table td:nth-child(9) {
+  width: 105px;
+  min-width: 105px;
+
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+/* SEDE */
+.custom-table th:nth-child(10),
+.custom-table td:nth-child(10) {
+  width: 90px;
+  min-width: 90px;
+
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+/* FECHA FIN CONTRATO */
+.custom-table th:nth-child(11),
+.custom-table td:nth-child(11) {
+  width: 130px;
+  min-width: 130px;
+
+  padding-left: 4px;
+  padding-right: 4px;
+}
+
+/* ACCIONES */
+.custom-table th:nth-child(12),
+.custom-table td:nth-child(12) {
+  width: 105px;
+  min-width: 105px;
+}
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .top-section,
+  .header-card,
+  .pagination {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filters {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .form-group {
+    width: 100%;
+    min-width: 100%;
+  }
+
+  .actions-container {
+    justify-content: center;
+  }
+
+  .table-container {
+    overflow-x: auto;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

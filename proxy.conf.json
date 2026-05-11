@@ -1,0 +1,10 @@
+{
+  "/reniec": {
+    "target": "https://dniruc.apisperu.com",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/reniec": ""
+    }
+  }
+}

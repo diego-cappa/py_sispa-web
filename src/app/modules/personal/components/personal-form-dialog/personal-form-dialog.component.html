@@ -1,0 +1,575 @@
+<!-- =========================================================
+HEADER DEL MODAL
+- Título
+- Botón cerrar
+========================================================= -->
+<div mat-dialog-title class="dialog-header">
+  <span class="dialog-title">Registrar Personal</span>
+
+  <button mat-icon-button class="close-modal-btn" (click)="cancelar()">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<!-- =========================================================
+CONTENIDO PRINCIPAL
+========================================================= -->
+<mat-dialog-content class="dialog-container">
+
+  <form
+    [formGroup]="personalForm"
+    (ngSubmit)="guardar()"
+    (keydown.enter)="$event.preventDefault()"
+  >
+
+    <!-- =====================================================
+    GRID PRINCIPAL
+    ===================================================== -->
+    <div class="dialog-grid">
+
+      <!-- =====================================================
+      SECCIÓN FORMULARIO
+      ===================================================== -->
+      <div class="form-section">
+
+        <!-- ===================== DATOS PERSONALES ===================== -->
+        <h2>Datos Personales</h2>
+
+        <div class="grid-personales">
+
+          <!-- TIPO DOCUMENTO -->
+          <div class="form-group">
+            <label>Tipo Documento</label>
+            <mat-form-field appearance="outline">
+              <mat-select
+                formControlName="tipoDocumento"
+                placeholder="Seleccione tipo documento"
+                [errorStateMatcher]="matcher"
+              >
+                <mat-option value="DNI">DNI</mat-option>
+                <mat-option value="PAS">Pasaporte</mat-option>
+                <mat-option value="CE">Carnet de extranjería</mat-option>
+                <mat-option value="OTRO">Otro</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+
+            <label>N° Documento</label>
+
+            <!-- INPUT -->
+            <mat-form-field 
+              appearance="outline"
+              class="input-doc"
+              [ngClass]="{
+                'input-readonly': !personalForm.get('usarIngresoManual')?.value || bloquearPorConsulta,
+                'input-success': estadoReniec === 'ok',
+                
+              }"
+            >
+              <input
+                matInput
+                formControlName="documento"
+                [attr.maxlength]="getMaxLengthDocumento()"
+                [placeholder]="placeholderDocumento"
+                [errorStateMatcher]="matcher"
+                (keypress)="onDocumentoKeyPress($event)"
+                (input)="onDocumentoInput()"
+              />
+
+              <mat-hint *ngIf="isLoadingDni">Consultando...</mat-hint>
+
+              <!-- SOLO FORMATO -->
+              <mat-hint *ngIf="!isLoadingDni && personalForm.get('documento')?.valid && estadoReniec === 'idle'">
+                Formato correcto
+              </mat-hint>
+
+              <!-- ÉXITO RENIEC -->
+              <mat-hint *ngIf="estadoReniec === 'ok'" class="validado">
+                Datos verificados con RENIEC
+              </mat-hint>
+
+              <!-- NO EXISTE -->
+              <mat-error *ngIf="personalForm.get('documento')?.hasError('reniec')">
+                DNI no encontrado en RENIEC
+              </mat-error>
+
+              <!-- ERROR CONEXIÓN -->
+              <mat-error *ngIf="personalForm.get('documento')?.hasError('reniecError')">
+                Sin conexión con RENIEC
+              </mat-error>
+
+              <!-- CONEXIÓN OK -->
+              <mat-hint
+                *ngIf="estadoReniec === 'ok' && huboErrorConexion"
+                class="validado"
+              >
+                Conexión restablecida
+              </mat-hint>
+
+
+              <mat-error *ngIf="personalForm.get('documento')?.invalid && (personalForm.get('documento')?.touched || formSubmitted)">
+
+                <span *ngIf="personalForm.get('documento')?.hasError('required')">
+                  El documento es obligatorio
+                </span>
+
+                <span *ngIf="personalForm.get('documento')?.hasError('pattern')">
+                  {{
+                    personalForm.get('tipoDocumento')?.value === 'DNI' ? 'El DNI debe tener 8 dígitos' :
+                    personalForm.get('tipoDocumento')?.value === 'CE' ? 'El CE debe tener entre 9 y 12 dígitos' :
+                    personalForm.get('tipoDocumento')?.value === 'PAS' ? 'El pasaporte debe tener entre 6 y 12 caracteres' :
+                    'Documento inválido'
+                  }}
+                </span>
+
+              </mat-error>
+
+              <!-- ICONOS -->
+              <!-- 🔄 CONSULTANDO -->
+              <mat-icon matSuffix class="icon-loading" *ngIf="estadoReniec === 'loading'">
+                autorenew
+              </mat-icon>
+
+              <!-- ✅ OK -->
+              <mat-icon matSuffix class="icon-success"
+                *ngIf="estadoReniec === 'ok' && personalForm.get('documento')?.valid">
+                check_circle
+              </mat-icon>
+
+              <!-- ❌ ERROR -->
+              <mat-icon matSuffix class="icon-error"
+                *ngIf="estadoReniec === 'notfound' || estadoReniec === 'error'">
+                cancel
+              </mat-icon>
+
+            </mat-form-field>
+          </div>
+
+          <!-- ACCIONES DOCUMENTO -->
+
+          <div class="form-group acciones-doc">
+
+            <label>&nbsp;</label>
+
+            <div class="acciones-container">
+
+              <!-- 🔥 FILA SUPERIOR -->
+              <div class="acciones-top">
+                <div class="acciones-left">
+                  <button
+                    mat-raised-button
+                    color="primary"
+                    type="button"
+                    class="btn-buscar"
+                    (click)="buscarDni()"
+                  >
+                    <mat-icon>search</mat-icon>
+                    Buscar
+                  </button>
+                </div>              
+              </div>
+               
+              <!-- 🔥 CHECK ABAJO -->
+              <div class="acciones-check">
+                <mat-checkbox
+                  *ngIf="estadoReniec === 'error' || estadoReniec === 'notfound'"
+                  formControlName="usarIngresoManual"
+                  class="check-manual"
+                  color="primary">
+                  Ingresar manualmente
+                </mat-checkbox>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- CELULAR -->
+          <div class="form-group">
+            <label>Celular</label>
+            <mat-form-field appearance="outline">
+              <input
+                matInput
+                formControlName="celular"
+                maxlength="9"
+                placeholder="999999999"
+                [errorStateMatcher]="matcher"
+                (keypress)="soloNumeros($event)"
+              />
+
+              <mat-error *ngIf="personalForm.get('celular')?.hasError('required')">
+                Campo obligatorio
+              </mat-error>
+
+              <mat-error
+                *ngIf="
+                  personalForm.get('celular')?.hasError('pattern') &&
+                  !personalForm.get('celular')?.hasError('required')
+                "
+              >
+                Número inválido
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- NOMBRES -->
+          <div class="form-group">
+            <label>Nombres</label>
+            <mat-form-field appearance="outline" [ngClass]="{
+                'input-readonly-style': !personalForm.get('usarIngresoManual')?.value
+                }">
+              <input
+                matInput
+                formControlName="nombres"
+                placeholder="Ingrese nombres completos"
+                [errorStateMatcher]="matcher"
+                (keypress)="soloLetras($event)"
+                [readonly]="!personalForm.get('usarIngresoManual')?.value"
+                />
+
+              <mat-error *ngIf="personalForm.get('nombres')?.hasError('required')">
+                Campo obligatorio
+              </mat-error>
+
+              <mat-error
+                *ngIf="
+                  personalForm.get('nombres')?.hasError('soloLetras') &&
+                  !personalForm.get('nombres')?.hasError('required')
+                "
+              >
+                Solo se permiten letras
+              </mat-error>
+
+              <mat-error
+                *ngIf="
+                  personalForm.get('nombres')?.hasError('valorGenerico') &&
+                  !personalForm.get('nombres')?.hasError('required')
+                "
+              >
+                Ingrese un nombre válido
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- APELLIDOS -->
+          <div class="form-group">
+            <label>Apellidos</label>
+            <mat-form-field appearance="outline" [ngClass]="{
+                'input-readonly-style': !personalForm.get('usarIngresoManual')?.value
+                }">
+              <input
+                matInput
+                formControlName="apellidos"
+                placeholder="Ingrese apellidos"
+                [errorStateMatcher]="matcher"
+                (keypress)="soloLetras($event)"
+                [readonly]="!personalForm.get('usarIngresoManual')?.value"
+              />
+
+              <mat-error *ngIf="personalForm.get('apellidos')?.hasError('required')">
+                Campo obligatorio
+              </mat-error>
+
+              <mat-error
+                *ngIf="
+                  personalForm.get('apellidos')?.hasError('soloLetras') &&
+                  !personalForm.get('apellidos')?.hasError('required')
+                "
+              >
+                Solo se permiten letras
+              </mat-error>
+
+              <mat-error
+                *ngIf="
+                  personalForm.get('apellidos')?.hasError('valorGenerico') &&
+                  !personalForm.get('apellidos')?.hasError('required')
+                "
+              >
+                Ingrese apellidos válidos
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- FECHA NACIMIENTO -->
+          <div class="form-group">
+            <label>Fecha Nacimiento</label>
+            <mat-form-field appearance="outline">
+              <input
+                matInput
+                [matDatepicker]="pickerNacimiento"
+                formControlName="fechaNacimiento"
+                [max]="maxFechaNacimiento" 
+                readonly
+                placeholder="DD/MM/AAAA"
+                (click)="pickerNacimiento.open()"
+                [errorStateMatcher]="matcher"
+              />
+
+              <mat-datepicker-toggle matSuffix [for]="pickerNacimiento"></mat-datepicker-toggle>
+
+              <mat-datepicker
+                #pickerNacimiento
+                startView="multi-year"
+                (opened)="onDatepickerOpen('fechaNacimiento')"
+                (closed)="onDatepickerClose('fechaNacimiento')"
+              ></mat-datepicker>
+
+              <mat-error *ngIf="personalForm.get('fechaNacimiento')?.hasError('required')">
+                Campo obligatorio
+              </mat-error>
+
+              <mat-error
+                *ngIf="
+                  personalForm.get('fechaNacimiento')?.hasError('menorEdad') &&
+                  !personalForm.get('fechaNacimiento')?.hasError('required')
+                "
+              >
+                Debe ser mayor de 18 años
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+
+          <!-- DIRECCIÓN -->
+          <!--<div class="form-group col-2">  en caso se quiera que direccion ocupe 2 columnas a la vez-->
+          <div class="form-group">
+            <label>Dirección</label>
+            <mat-form-field appearance="outline">
+              <input
+                matInput
+                formControlName="direccion"
+                placeholder="Ingrese dirección"
+                [errorStateMatcher]="matcher"
+              />
+
+              <mat-error *ngIf="personalForm.get('direccion')?.hasError('required')">
+                Campo obligatorio
+              </mat-error>
+
+              <mat-error
+                *ngIf="
+                  personalForm.get('direccion')?.hasError('valorGenerico') &&
+                  !personalForm.get('direccion')?.hasError('required')
+                "
+              >
+                Ingrese una dirección válida
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- EMAIL -->
+          <div class="form-group">
+            <label>Correo Electrónico</label>
+            <mat-form-field appearance="outline">
+              <input
+                matInput
+                formControlName="email"
+                placeholder="correo@ejemplo.com"
+                [errorStateMatcher]="matcher"
+              />
+
+              <mat-error *ngIf="personalForm.get('email')?.hasError('required')">
+                Campo obligatorio
+              </mat-error>
+
+              <mat-error
+                *ngIf="
+                  personalForm.get('email')?.hasError('email') &&
+                  !personalForm.get('email')?.hasError('required')
+                "
+              >
+                Correo inválido
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+        </div>
+
+        <!-- ===================== DATOS LABORALES ===================== -->
+        <h2>Datos Laborales</h2>
+
+        <div class="grid-laborales">
+
+          <div class="form-group">
+            <label>Área</label>
+            <mat-form-field appearance="outline">
+              <mat-select formControlName="area" placeholder="Seleccione área" [errorStateMatcher]="matcher">
+                <mat-option value="TI">Tecnología Información</mat-option>
+                <mat-option value="Administracion">Administración</mat-option>
+                <mat-option value="Atencion">Atención Ciudadano</mat-option>
+              </mat-select>
+              <mat-error *ngIf="personalForm.get('area')?.hasError('required')">
+                Seleccione un área
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+            <label>Sede</label>
+            <mat-form-field appearance="outline">
+              <mat-select formControlName="sede" placeholder="Seleccione sede" [errorStateMatcher]="matcher">
+                <mat-option value="Central">Central</mat-option>
+                <mat-option value="MAC">MAC</mat-option>
+              </mat-select>
+              <mat-error *ngIf="personalForm.get('sede')?.hasError('required')">
+                Seleccione una sede
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+            <label>Tipo Personal</label>
+            <mat-form-field appearance="outline">
+              <mat-select formControlName="tipoPersonal" placeholder="Seleccione tipo personal" [errorStateMatcher]="matcher">
+                <mat-option value="Nombrado">Nombrado</mat-option>
+                <mat-option value="Contratado">Contratado</mat-option>
+                <mat-option value="Practicante">Practicante</mat-option>
+              </mat-select>
+              <mat-error *ngIf="personalForm.get('tipoPersonal')?.hasError('required')">
+                Seleccione tipo de personal
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+            <label>Modalidad</label>
+            <mat-form-field appearance="outline">
+              <mat-select formControlName="modalidadContrato" placeholder="Seleccione modalidad" [errorStateMatcher]="matcher">
+                <mat-option value="CAS">CAS</mat-option>
+                <mat-option value="Locacion">Locación</mat-option>
+              </mat-select>
+              <mat-error *ngIf="personalForm.get('modalidadContrato')?.hasError('required')">
+                Seleccione modalidad
+              </mat-error>
+            </mat-form-field>
+          </div>
+
+          <!-- FECHAS -->
+          <div class="form-group">
+            <label>Fecha Ingreso</label>
+            <mat-form-field appearance="outline"
+                [ngClass]="{
+                  'input-readonly-style': !puedeHabilitarFechaIngreso()
+                }"
+                >
+              <input
+                matInput
+                [matDatepicker]="pickerIngreso"
+                formControlName="fechaIngreso"
+                readonly
+                placeholder="DD/MM/AAAA"
+                [min]="minFechaIngreso"
+                [max]="maxFechaIngreso"
+                (click)="puedeAbrirFechaIngreso() && pickerIngreso.open()"
+                [errorStateMatcher]="matcher"
+              />
+              <mat-error *ngIf="personalForm.hasError('ingresoAntesEdad')">
+                No puede ingresar antes de cumplir 18 años
+              </mat-error>
+              <mat-datepicker-toggle matSuffix [for]="pickerIngreso"></mat-datepicker-toggle>
+              <mat-datepicker #pickerIngreso (closed)="personalForm.get('fechaIngreso')?.markAsTouched()"></mat-datepicker>
+            </mat-form-field>
+          </div>
+
+          <div class="form-group">
+            <label>Fecha Fin Contrato</label>
+            <mat-form-field appearance="outline"
+              [ngClass]="{
+                'input-readonly-style': personalForm.get('modalidadContrato')?.value !== 'CAS'
+              }"
+            >
+              <input
+                matInput
+                [matDatepicker]="pickerFin"
+                formControlName="fechaFinContrato"
+                readonly
+                placeholder="DD/MM/AAAA"
+                [min]="minFechaFinContrato"
+                (click)="personalForm.get('modalidadContrato')?.value === 'CAS' && pickerFin.open()"
+                [errorStateMatcher]="matcher"
+              />
+              <mat-datepicker-toggle matSuffix [for]="pickerFin"></mat-datepicker-toggle>
+              <mat-datepicker #pickerFin (closed)="personalForm.get('fechaFinContrato')?.markAsTouched()"></mat-datepicker>
+            </mat-form-field>
+
+            <mat-error *ngIf="personalForm.get('fechaFinContrato')?.hasError('contratoInvalido')">
+              La fecha fin no puede ser menor a la fecha de ingreso
+            </mat-error>
+
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ===================== FOTO ===================== -->
+      <div class="photo-section">
+        <div class="photo-box">
+          <img *ngIf="fotoPreview" [src]="fotoPreview" />
+          <span *ngIf="!fotoPreview">Sin imagen</span>
+        </div>
+
+        <input
+          type="file"
+          accept="image/*"
+          (change)="onFileSelected($event)"
+          hidden
+          #fileInput
+        />
+
+        <button
+          mat-raised-button
+          color="primary"
+          type="button"
+          (click)="fileInput.click()"
+        >
+          <mat-icon>photo_camera</mat-icon>
+          Subir Imagen
+        </button>
+
+        <span class="photo-hint">
+          Tamaño recomendado: 180x180 px (máx. 2MB)
+        </span>
+      </div>
+
+    </div>
+
+    <!-- ===================== FOOTER ===================== -->
+    <mat-dialog-actions align="center" class="dialog-footer">
+<!-- ===================== MENSAJE GLOBAL
+
+    <small *ngIf="personalForm.invalid && formSubmitted" class="text-danger">
+      Complete todos los campos obligatorios
+    </small>
+===================== -->
+    <!-- BOTÓN GUARDAR -->
+    <button mat-raised-button class="btn-primary" [disabled]="isSaving">
+    Guardar
+    </button>
+
+    <!-- BOTÓN CANCELAR (NEUTRO) -->
+    <button mat-raised-button class="btn-danger" (click)="cancelar()">
+      Cancelar
+    </button>
+
+
+    <!-- ===================== MENSAJE DETALLADO
+    <small *ngIf="personalForm.invalid && formSubmitted" class="text-danger">
+      Faltan: {{ getCamposFaltantes().join(', ') }}
+    </small>
+===================== -->
+  </mat-dialog-actions>
+
+  </form>
+</mat-dialog-content>
+
+
+
+
+
+
+
+
+

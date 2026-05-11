@@ -1,0 +1,125 @@
+@if(action !== 'Borrar') {
+  <mat-dialog-content class="p-y-0" style="max-height: 95vh;">
+    <h2 class="f-w-500 p-x-0" mat-dialog-title><strong>{{action}}</strong>
+      <mat-icon mat-icon-button class="icon-close-custom" (click)="closeDialog()" matSuffix>
+        <i-tabler name="X" class="icon-25"></i-tabler>
+      </mat-icon>
+    </h2>
+
+    <form #userForm="ngForm">
+      <div class="row m-b-10">
+
+        <div class="col-lg-12">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <mat-label [class.text-error]="!local_data_sedes.descripcion">Nombre Sede *</mat-label>
+            @if(action === 'Registrar Sede') {
+              <h3 class="m-x-0 m-y-4" style="color: rgb(0, 162, 226);">Id: {{newidSede}} </h3>
+            }
+            @if(action === 'Actualizar Sede') {
+              <h3 class="m-x-0 m-y-4" style="color: rgb(0, 162, 226);">Id: {{local_data_sedes.idSede}} </h3>
+            }
+          </div>
+  
+          <mat-form-field appearance="outline" class="w-100">
+            <input
+              type="text"
+              matInput
+              required
+              id="nameSede"
+              name="nameSede"
+              [(ngModel)]="local_data_sedes.descripcion"
+              placeholder=""
+            />
+          </mat-form-field>
+        </div>
+  
+        <div class="col-lg-12">
+          <mat-label [class.text-error]="!local_data_sedes.direccion">Ubicación - Dirección *</mat-label>
+          <mat-form-field appearance="outline" class="w-100">
+            <input
+              type="text"
+              matInput
+              required
+              id="ubiDir"
+              name="ubiDir"
+              [(ngModel)]="local_data_sedes.direccion"
+              placeholder=""
+            />
+          </mat-form-field>
+        </div>
+  
+        <div class="col-lg-12">
+            <mat-label [class.text-error]="!local_data_sedes.idTipoSede">Tipo Sede*</mat-label> <br> 
+
+            <mat-radio-group matInput [(ngModel)]="local_data_sedes.idTipoSede" name="tipoSede" required>
+              <mat-radio-button color="primary" [value]= 1 >Oficina</mat-radio-button>
+              <mat-radio-button color="primary" [value]= 2 >Área / Proyecto</mat-radio-button>
+            </mat-radio-group>         
+        </div>
+      </div>
+    </form>
+  
+
+    <div class="p-x-24 p-y-6 footer-modal-custom">
+      <div class="footer-text">
+        <span class="text-error" style="margin-right: 10px;">* Datos obligatorios a registrar</span> <br>   
+      </div>
+
+      <div class="footer-buttons">
+        <button
+        mat-stroked-button
+        color="warn"
+        class="m-l-8"
+        (click)="closeDialog()"
+        >
+        Cancelar
+        </button>
+
+        @if(action === 'Registrar Sede') {
+        <button
+          mat-flat-button
+          (click)="registrarSede()"
+          mat-flat-button
+          color="primary"
+          class="m-l-8"
+          [disabled]="!userForm.valid"
+        >
+          Guardar
+        </button>
+        }
+
+        @if(action === 'Actualizar Sede') {
+          <button
+            mat-flat-button
+            (click)="actualizarSede()"
+            mat-flat-button
+            color="primary"
+            class="m-l-8"
+            [disabled]="!userForm.valid"
+          >
+            Actualizar
+          </button>
+          }
+
+      </div>
+    </div>
+  </mat-dialog-content>
+  } @else {
+  <mat-dialog-content class="p-y-0" style="width: 100%;">
+      <h2 class="f-w-500 p-x-0" mat-dialog-title><strong>{{action}}</strong>
+        <mat-icon mat-icon-button class="icon-close-custom" (click)="closeDialog()" matSuffix>
+          <i-tabler name="X" class="icon-25"></i-tabler>
+        </mat-icon> 
+      </h2>
+
+    <div class="p-x-24">
+      <p>Seguro deseas borrar la Sede <span class="f-w-600">{{local_data_sedes.descripcion}}</span> ?</p>
+    </div>
+    <div style="text-align: right;" class="p-x-24 p-b-24">
+      <button mat-button (click)="doAction()" mat-flat-button color="warn">
+        {{action}}
+      </button>
+      <button mat-button (click)="closeDialog()" class="m-l-8">Cancelar</button>
+    </div>
+  </mat-dialog-content>
+  }

@@ -1,0 +1,75 @@
+/* =========================================================
+   CONTENEDOR
+========================================================= */
+.confirm-container {
+  width: 100%;
+  padding: 20px 24px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+.header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 10px; /* 🔥 opcional */
+}
+
+/* ICONO */
+.icon {
+  width: 22px;
+  height: 22px;
+  font-size: 22px;
+
+  color: #f59e0b;
+}
+
+/* TITULO */
+.title {
+  margin: 0;
+
+  font-size: 18px;
+  font-weight: 600;
+
+  color: #374151;
+}
+
+/* =========================================================
+   MENSAJE
+========================================================= */
+.message {
+  margin: 0 0 20px;
+
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: center;
+
+  color: #6b7280;
+}
+
+/* =========================================================
+   ACCIONES
+========================================================= */
+.actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+
+/* BOTONES */
+.btn-cancel,
+.btn-exit {
+  min-width: 110px; /* 🔥 opcional */
+  border-radius: 8px;
+}
+
+.btn-exit {
+  background-color: var(--danger);
+  color: white;
+}

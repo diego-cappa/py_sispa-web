@@ -1,0 +1,192 @@
+{
+  "contratos": [
+    {
+      "id": "1",
+      "idPersonal": "2",
+      "idTipoDocumento": "1",
+      "Nombres": "Franklin Silvestre",
+      "ApellidoPaterno": "Cappa",
+      "ApellidoMaterno": "Ticona",
+      "NroDocumento": "45037010",
+      "FechaInic": "2025-01-20T05:00:00.000Z",
+      "Oficina": "Gerencia General",
+      "Sede": "Principal",
+      "NroTarjeta": "34-434-43",
+      "Cargo": "2",
+      "Remuneracion": "1500",
+      "DocumentoPersonal": "Memo-N123",
+      "FechaFin": "2025-05-30T05:00:00.000Z",
+      "docMemo": "Memo 777",
+      "celular": "996633074",
+      "areaProyecto": "Proy. de Mejoramiento de Estructura",
+      "fechaRegistro": "2025-01-21T23:54:52.932Z",
+      "notas": "notastest"
+    },
+    {
+      "id": "2",
+      "idPersonal": "2",
+      "idTipoDocumento": "1",
+      "Nombres": "Franklin Silvestre",
+      "ApellidoPaterno": "Cappa",
+      "ApellidoMaterno": "Ticona",
+      "NroDocumento": "45037010",
+      "FechaInic": "2025-01-23T05:00:00.000Z",
+      "Oficina": "Unidad Administracion",
+      "Sede": "Principal",
+      "NroTarjeta": "888-443-12",
+      "Cargo": "3",
+      "Remuneracion": 8000,
+      "DocumentoPersonal": "Memo 834",
+      "FechaFin": "2025-01-31T05:00:00.000Z",
+      "docMemo": "Memo 123",
+      "celular": "996633074",
+      "areaProyecto": "Area Almacen de Obra",
+      "fechaRegistro": "2025-01-22T19:12:14.977Z",
+      "notas": ""
+    }
+  ],
+  "personal": [
+    {
+      "id": "1",
+      "idTipoDocumento": "1",
+      "nroDocumento": "45037010",
+      "nombres": "Franklin",
+      "apellidoPaterno": "Cappa",
+      "apellidoMaterno": "Ticona",
+      "email": "franklincappa@gmail.com",
+      "fechaNacimiento": "2024-12-21T05:00:00.000Z",
+      "idPais": "Perú",
+      "ubigeo": "010101",
+      "areaLaboral": "Unidad Personal",
+      "idSede": "Principal",
+      "fechaFinContr": "2025-01-31T05:00:00.000Z",
+      "idSexo": "1",
+      "idEstadoCivil": "1",
+      "ciudad": "Lima",
+      "direccion": "Av. Independencia N 123 - Lima",
+      "telefono": "996633000",
+      "idProfesion": "Ingeniero Sistemas e Informatica",
+      "ruc": "102341494",
+      "idTipoSangre": "AB-",
+      "idRegimenPension": "ONP",
+      "notas": "",
+      "imagenUrl": "assets/images/profile/user-4.jpg"
+    },
+    {
+      "id": "3",
+      "idTipoDocumento": "2",
+      "nroDocumento": "3124232",
+      "nombres": "Diego",
+      "apellidoPaterno": "Cappa",
+      "apellidoMaterno": "Ticona",
+      "email": "franklincappa@gmail.com",
+      "fechaNacimiento": "2024-10-10T05:00:00.000Z",
+      "idPais": "Perú",
+      "ubigeo": "010103",
+      "areaLaboral": "Area Almacen de Obra",
+      "idSede": "Principal",
+      "fechaFinContr": "2025-01-31T05:00:00.000Z",
+      "idSexo": "1",
+      "idEstadoCivil": "1",
+      "ciudad": "Lima",
+      "direccion": "Av. Independencia N 123 - Lima",
+      "telefono": "996633000",
+      "idProfesion": "Ingeniero Sistemas e Informatica",
+      "ruc": "102341494",
+      "idTipoSangre": "O-",
+      "idRegimenPension": "ONP",
+      "notas": "",
+      "imagenUrl": "assets/images/profile/user-3.jpg"
+    },
+    {
+      "id": "4",
+      "idTipoDocumento": "1",
+      "nroDocumento": "75919037",
+      "nombres": "Oscar",
+      "apellidoPaterno": "Hilario",
+      "apellidoMaterno": "Moreno",
+      "email": "oscarmhm95@gmail.com",
+      "fechaNacimiento": "1995-12-21T05:00:00.000Z",
+      "idPais": "Perú",
+      "ubigeo": "140112",
+      "areaLaboral": "Unidad FrontEnd",
+      "idSede": "Principal",
+      "fechaFinContr": "2025-01-31T05:00:00.000Z",
+      "idSexo": "1",
+      "idEstadoCivil": "1",
+      "ciudad": "Lima",
+      "direccion": "Caseta Serenazgo",
+      "telefono": "910213863",
+      "idProfesion": "Ingeniero Sistemas e Informatica",
+      "ruc": "87591032",
+      "idTipoSangre": "AB+",
+      "idRegimenPension": "AFP HABITAT",
+      "notas": "notasFE",
+      "imagenUrl": "assets/images/profile/user-4.jpg"
+    }
+  ],
+  "oficinas": [
+    {
+      "id": "1",
+      "oficina": "Gerencia General",
+      "sede": "Principal"
+    },
+    {
+      "id": "2",
+      "oficina": "Unidad Administracion",
+      "sede": "Principal"
+    },
+    {
+      "id": "3",
+      "oficina": "Unidad de Pruebas",
+      "sede": "Principal, Administrativa"
+    },
+    {
+      "id": "4",
+      "oficina": "Unidad FrontEnd",
+      "sede": "Principal"
+    },
+    {
+      "id": "5",
+      "oficina": "Area Planeamiento",
+      "sede": "Principal"
+    },
+    {
+      "id": "6",
+      "oficina": "Oficina Test 123",
+      "sede": "Sede Prueba"
+    }
+  ],
+  "sedes": [
+    {
+      "id": "1",
+      "sede": "Principal",
+      "direccion": "Girasoles",
+      "tipo": 1
+    },
+    {
+      "id": "2",
+      "sede": "Administrativa",
+      "direccion": "Jr Cuzco 123",
+      "tipo": 2
+    },
+    {
+      "id": "3",
+      "sede": "Area Almacen de Obra",
+      "direccion": "Calle Girasoles Av 123",
+      "tipo": 2
+    },
+    {
+      "id": "4",
+      "sede": "Proy. Mejoramiento Infraestructura Nª 01",
+      "direccion": "Asoc. Toma Ramos",
+      "tipo": 2
+    },
+    {
+      "id": "5",
+      "sede": "Sede Prueba",
+      "direccion": "Sede123",
+      "tipo": 1
+    }
+  ]
+}

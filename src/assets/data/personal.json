@@ -1,0 +1,135 @@
+[
+  {
+    "id": "001",
+    "documento": "12345678",
+    "nombres": "Juan Pérez",
+    "direccion": "Lima",
+    "email": "juan@email.com",
+    "fechaNacimiento": "1990-01-01",
+    "celular": "999888777",
+    "area": "TI",
+    "sede": "Principal",
+    "fechaFinContrato": "2025-12-31"
+  },
+  {
+    "id": "002",
+    "documento": "87654321",
+    "nombres": "María López",
+    "direccion": "Arequipa",
+    "email": "maria@email.com",
+    "fechaNacimiento": "1992-05-10",
+    "celular": "988777666",
+    "area": "RRHH",
+    "sede": "Sucursal",
+    "fechaFinContrato": "2026-03-15"
+  },
+  {
+    "id": "003",
+    "documento": "71983281",
+    "nombres": "Diego Cappa",
+    "direccion": "Moquegua",
+    "email": "maria@email.com",
+    "fechaNacimiento": "1992-04-18",
+    "celular": "988777666",
+    "area": "RRHH",
+    "sede": "Sucursal",
+    "fechaFinContrato": "2026-03-15"
+  },
+  {
+    "id": "004",
+    "documento": "45037010",
+    "nombres": "Genry Vazquez",
+    "direccion": "Arequipa",
+    "email": "maria@email.com",
+    "fechaNacimiento": "1992-05-10",
+    "celular": "988777666",
+    "area": "RRHH",
+    "sede": "Sucursal",
+    "fechaFinContrato": "2026-03-15"
+  },
+  {
+    "id": "005",
+    "documento": "13467996",
+    "nombres": "Lorena Fransua",
+    "direccion": "Arequipa",
+    "email": "maria@email.com",
+    "fechaNacimiento": "1992-05-10",
+    "celular": "988777666",
+    "area": "RRHH",
+    "sede": "Sucursal",
+    "fechaFinContrato": "2026-03-15"
+  },
+  {
+    "id": "006",
+    "documento": "97643114",
+    "nombres": "ivonne Tamachu",
+    "direccion": "Arequipa",
+    "email": "maria@email.com",
+    "fechaNacimiento": "1992-05-10",
+    "celular": "988777666",
+    "area": "RRHH",
+    "sede": "Sucursal",
+    "fechaFinContrato": "2026-03-15"
+  },
+  {
+    "id": "007",
+    "documento": "46137996",
+    "nombres": "Jaun Garcia",
+    "direccion": "Arequipa",
+    "email": "maria@email.com",
+    "fechaNacimiento": "1992-05-10",
+    "celular": "988777666",
+    "area": "RRHH",
+    "sede": "Sucursal",
+    "fechaFinContrato": "2026-03-15"
+  },
+  {
+    "id": "008",
+    "documento": "13791728",
+    "nombres": "María Donato",
+    "direccion": "Arequipa",
+    "email": "maria@email.com",
+    "fechaNacimiento": "1992-05-10",
+    "celular": "988777666",
+    "area": "RRHH",
+    "sede": "Sucursal",
+    "fechaFinContrato": "2026-03-15"
+  },
+  {
+    "id": "009",
+    "documento": "39281778",
+    "nombres": "Esteban Yuri",
+    "direccion": "Arequipa",
+    "email": "maria@email.com",
+    "fechaNacimiento": "1992-05-10",
+    "celular": "988777666",
+    "area": "RRHH",
+    "sede": "Sucursal",
+    "fechaFinContrato": "2026-03-15"
+  },
+  {
+    "id": "010",
+    "documento": "56457889",
+    "nombres": "Karen Garcia",
+    "direccion": "Arequipa",
+    "email": "maria@email.com",
+    "fechaNacimiento": "1992-05-10",
+    "celular": "988777666",
+    "area": "RRHH",
+    "sede": "Sucursal",
+    "fechaFinContrato": "2026-03-15"
+  },
+  {
+    "id": "011",
+    "documento": "32549812",
+    "nombres": "Raul Vicente",
+    "direccion": "Arequipa",
+    "email": "maria@email.com",
+    "fechaNacimiento": "1992-05-10",
+    "celular": "988777666",
+    "area": "RRHH",
+    "sede": "Sucursal",
+    "fechaFinContrato": "2026-03-15"
+  }
+
+]

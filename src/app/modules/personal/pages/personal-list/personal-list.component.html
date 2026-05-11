@@ -1,0 +1,337 @@
+<div class="personal-container">
+
+  <!-- CARD 1 : HEADER -->
+  <div class="card header-card">
+    <div class="header-left">
+      <h2>Personal</h2>
+      <p>Listado general del personal de la entidad</p>
+    </div>
+
+        <!-- BOTÓN AGREGAR -->
+        <button 
+        class="btn btn-primary"
+        (click)="openCreate()">
+        <mat-icon>add</mat-icon>
+        Agregar
+        </button>
+
+  </div>
+
+  
+ <!-- CARD 2 : CONTENIDO GENERAL -->
+  <div class="card content-card">
+
+    <!-- FILTROS + IMPRIMIR -->
+    <div class="top-section">
+
+      <!-- FILTROS -->
+      <div class="filters">
+
+          <div class="form-group">
+            <label class="form-label">Buscar</label>
+            <mat-form-field appearance="outline">
+              <input
+                matInput
+                [(ngModel)]="buscarTexto"
+                (input)="filtrarSugerencias()"
+                [matAutocomplete]="auto"
+                placeholder="Documento">
+
+                <mat-autocomplete #auto="matAutocomplete">
+                  <mat-option *ngFor="let persona of sugerencias" [value]="persona.nombres + ' ' + persona.apellidos">
+                    
+                  <div class="option-persona">
+                    <img [src]="persona.fotografiaUrl || 'assets/no-image.png'" />
+
+                    <div class="option-text">
+                      <span class="nombre">
+                        {{ persona.nombres }} {{ persona.apellidos }}
+                      </span>
+                      <span class="dni">
+                        DNI: {{ persona.documento }}
+                      </span>
+                    </div>
+                  </div>
+
+                  </mat-option>
+                </mat-autocomplete>
+            </mat-form-field>
+          </div>
+
+          <!-- ÁREA -->
+          <div class="form-group">
+            <label class="form-label">Área Labora</label>
+            <mat-form-field appearance="outline">
+              <mat-select [(ngModel)]="areaSeleccionada" >
+                <mat-option value="">Seleccionar Área</mat-option>
+                <mat-option value="TI">TI</mat-option>
+                <mat-option value="RRHH">RRHH</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+          <!-- SEDE -->
+          <div class="form-group">
+            <label class="form-label">Sede</label>
+            <mat-form-field appearance="outline">
+              <mat-select [(ngModel)]="sedeSeleccionada" >
+                <mat-option value="">Seleccionar Sede</mat-option>
+                <mat-option value="Principal">Principal</mat-option>
+                <mat-option value="Sucursal">Sucursal</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+
+
+          <div class="filters-actions">
+
+            <button class="btn btn-primary" (click)="aplicarFiltro()">
+              <mat-icon>search</mat-icon>
+              Buscar
+            </button>
+
+            <button class="btn btn-danger" (click)="limpiarFiltros()">
+              <mat-icon>clear</mat-icon>
+              Limpiar
+            </button>
+
+          </div>
+
+        </div>
+
+        <!-- BOTÓN IMPRIMIR -->
+        <button class="btn btn-success">
+            <mat-icon>print</mat-icon>
+            Imprimir Listado
+        </button>
+
+        </div>
+
+
+    <!-- TABLA -->
+    <div class="table-container">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th><div class="th-content">#</div></th>
+            <th (click)="sortTable('id')" class="sortable-column">
+              <div class="th-content sortable-header">
+                <span>ID</span>
+                <mat-icon class="sort-icon">
+                  {{ getSortIcon('id') }}
+                </mat-icon>
+              </div>
+            </th>
+            <th (click)="sortTable('documento')" class="sortable-column">
+              <div class="th-content sortable-header">
+                <span>Documento</span>
+                <mat-icon class="sort-icon">
+                  {{ getSortIcon('documento') }}
+                </mat-icon>
+              </div>
+            </th>
+            <th (click)="sortTable('nombres')" class="sortable-column">
+              <div class="th-content sortable-header">
+                <span>Nombres y Apellidos</span>
+                <mat-icon class="sort-icon">
+                  {{ getSortIcon('nombres') }}
+                </mat-icon>
+              </div>
+            </th>
+            <th (click)="sortTable('direccion')" class="sortable-column">
+              <div class="th-content sortable-header">
+                <span>Dirección</span>
+                <mat-icon class="sort-icon">
+                  {{ getSortIcon('direccion') }}
+                </mat-icon>
+              </div>
+            </th>
+            <th (click)="sortTable('email')" class="sortable-column">
+              <div class="th-content sortable-header">
+                <span>Email</span>
+                <mat-icon class="sort-icon">
+                  {{ getSortIcon('email') }}
+                </mat-icon>
+              </div>
+            </th>
+            <th (click)="sortTable('area')" class="sortable-column">
+              <div class="th-content sortable-header">
+                <span>Área</span>
+                <mat-icon class="sort-icon">
+                  {{ getSortIcon('area') }}
+                </mat-icon>
+              </div>
+            </th>
+            <th (click)="sortTable('fechaNacimiento')" class="sortable-column">
+              <div class="th-content sortable-header">
+                <span>Fecha Nacimiento</span>
+                <mat-icon class="sort-icon">
+                  {{ getSortIcon('fechaNacimiento') }}
+                </mat-icon>
+              </div>
+            </th>
+            <th (click)="sortTable('celular')" class="sortable-column">
+              <div class="th-content sortable-header">
+                <span>Celular</span>
+                <mat-icon class="sort-icon">
+                  {{ getSortIcon('celular') }}
+                </mat-icon>
+              </div>
+            </th>
+            <th (click)="sortTable('sede')" class="sortable-column">
+              <div class="th-content sortable-header">
+                <span>Sede</span>
+                <mat-icon class="sort-icon">
+                  {{ getSortIcon('sede') }}
+                </mat-icon>
+              </div>
+            </th>
+            <th (click)="sortTable('fechaFinContrato')" class="sortable-column">
+              <div class="th-content sortable-header">
+                <span>Fecha Fin Contrato</span>
+                <mat-icon class="sort-icon">
+                  {{ getSortIcon('fechaFinContrato') }}
+                </mat-icon>
+              </div>
+            </th>
+            <th><div class="th-content">Acciones</div></th>
+          </tr>
+        </thead>
+
+        <tbody>
+
+          <!-- 🔥 CUANDO HAY DATOS -->
+          <tr *ngFor="let persona of getDatosPaginados(); let i = index; trackBy: trackById">
+            <td>{{ i + 1 }}</td>
+            <td>{{ persona.id }}</td>
+            <td>{{ persona.documento }}</td>
+
+            <td>
+              <div class="persona-cell">
+                <img [src]="persona.fotografiaUrl || 'assets/no-image.png'" />
+
+                <div class="persona-texto">
+                  {{ persona.nombres }} {{ persona.apellidos }}
+                </div>
+              </div>
+            </td>
+
+            <td><div class="cell-content">{{ persona.direccion }}</div></td>
+            <td><div class="cell-content">{{ persona.email }}</div></td>
+            <td><div class="cell-content">{{ persona.area }}</div></td>
+
+            <!-- 🔥 FORMATO FECHA -->
+            <td><div class="cell-content">{{ persona.fechaNacimiento | date:'dd/MM/yyyy' }}</div></td>
+
+            <td><div class="cell-content">{{ persona.celular }}</div></td>
+            <td><div class="cell-content">{{ persona.sede }}</div></td>
+
+            <!-- 🔥 FORMATO FECHA -->
+            <td>
+              <div class="cell-content">
+                {{ persona.fechaFinContrato | date:'dd/MM/yyyy' }}
+              </div>
+            </td>
+
+            <td class="actions">
+              <div class="actions-container">
+
+                <button mat-icon-button color="primary" (click)="openEdit(persona)" matTooltip="Editar">
+                  <mat-icon>edit</mat-icon>
+                </button>
+
+                <button mat-icon-button class="action-print" matTooltip="Imprimir">
+                  <mat-icon>print</mat-icon>
+                </button>
+
+                <button mat-icon-button color="warn" (click)="delete(persona.id)" matTooltip="Eliminar">
+                  <mat-icon>delete</mat-icon>
+                </button>
+
+              </div>
+            </td>
+          </tr>
+
+          <!-- 🔥 ESTADO VACÍO -->
+          <tr *ngIf="listaFiltrada.length === 0" class="empty-row">
+            <td colspan="12">
+              <div class="empty-state">
+                <mat-icon>info</mat-icon>
+                <p>No hay registros disponibles</p>
+              </div>
+            </td>
+          </tr>
+
+        </tbody>
+
+      </table>
+    </div>
+
+    <!-- PAGINACIÓN -->
+<div class="pagination">
+
+    <!-- FILAS POR PÁGINA -->
+    <div class="rows-selector">
+      <span>Filas:</span>
+
+      <mat-form-field appearance="outline" class="rows-select">
+        <mat-select [(ngModel)]="filasPorPagina" (selectionChange)="cambiarFilas($event)">
+          <mat-option [value]="5">5</mat-option>
+          <mat-option [value]="10">10</mat-option>
+          <mat-option [value]="20">20</mat-option>
+          <mat-option [value]="50">50</mat-option>
+          <mat-option [value]="100">100</mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+  <!-- INFO -->
+  <span>
+    Mostrando {{ (paginaActual - 1) * filasPorPagina + 1 }}
+    –
+    {{ (paginaActual * filasPorPagina) > listaFiltrada.length ? listaFiltrada.length : (paginaActual * filasPorPagina) }}
+    de {{ listaFiltrada.length }}
+  </span>
+
+  <!-- BOTONES -->
+  <div class="pages">
+
+    <button class="page-btn" (click)="anterior()" [disabled]="paginaActual === 1">
+    ‹
+    </button>
+
+    <button
+      *ngFor="let p of paginas"
+      class="page-number"
+      [class.active]="p === paginaActual"
+      (click)="cambiarPagina(p)">
+      {{ p }}
+    </button>
+
+    <button class="page-btn" (click)="siguiente()" [disabled]="paginaActual === totalPaginas">
+    ›
+    </button>
+
+  </div>
+
+</div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
